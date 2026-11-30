@@ -248,21 +248,15 @@ with st.sidebar:
 
     st.write("AI-powered weather forecasting.")
 
-    st.markdown("---")
 
-    st.subheader("About Project")
 
-    st.write(
-        "WeatherWise uses a Random Forest Machine Learning "
-        "model trained on Australian weather data to predict "
-        "whether rainfall will occur tomorrow."
-    )
+    
 
     st.markdown("---")
 
     st.write("**Algorithm:** Random Forest Classifier")
 
-    st.write("**Dataset:** WeatherAUS")
+  
 
     st.write("**Test Accuracy:** 83.09")
 
