@@ -12,7 +12,7 @@ st.set_page_config(
 # Load trained model
 @st.cache_resource
 def load_model():
-    return joblib.load("rainfall_model_optimized.pkl")
+    return joblib.load("rainfall_model_no_location.pkl")
     
 
 model = load_model()
@@ -145,12 +145,7 @@ with st.form("weather_form"):
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        location = st.selectbox(
-            "Location",
-            ["Sydney", "Melbourne", "Brisbane", "Perth",
-             "Adelaide", "Canberra", "Darwin", "Hobart"]
-        )
-
+         
         min_temp = st.number_input("Minimum Temperature (°C)", value=15.0)
 
         max_temp = st.number_input("Maximum Temperature (°C)", value=25.0)
@@ -220,7 +215,6 @@ if submit:
         "Cloud3pm": cloud_3pm,
         "Temp9am": temp_9am,
         "Temp3pm": temp_3pm,
-        "Location": location,
         "WindGustDir": wind_gust_dir,
         "WindDir9am": wind_dir_9am,
         "WindDir3pm": wind_dir_3pm,
@@ -270,7 +264,7 @@ with st.sidebar:
 
     st.write("**Dataset:** WeatherAUS")
 
-    st.write("**Test Accuracy:** 85.47%")
+    st.write("**Test Accuracy:** 83.09")
 
     st.markdown("---")
 
